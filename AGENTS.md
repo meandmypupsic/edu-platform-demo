@@ -54,3 +54,25 @@ go run ./cmd/lesson-notifier --lesson-id lesson-001
 7. Запустить тесты.
 8. Подготовить PR summary.
 9. Если доступен GitHub MCP, можно использовать его для работы с issue/PR, но это необязательная часть demo.
+
+## GitHub demo workflow
+
+Для демонстрации GitHub-интеграции в проекте есть отдельный MCP-сервер:
+
+```text
+cmd/github-mcp/main.go
+```
+
+Он нужен для финального workflow:
+
+```text
+исправление -> commit -> push branch -> Pull Request в master
+```
+
+Подробная инструкция лежит в `docs/github-mcp.md`.
+
+Важно:
+
+- GitHub token передается только через env `GITHUB_TOKEN`;
+- token не должен попадать в git remote, код, README или историю коммитов;
+- GitHub Pull Request можно устно называть MR, если объясняем аналогию с GitLab.
