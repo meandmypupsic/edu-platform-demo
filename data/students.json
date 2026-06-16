@@ -1,0 +1,26 @@
+[
+  {
+    "id": "s-001",
+    "name": "Анна Петрова",
+    "group": "CS-101",
+    "status": "active"
+  },
+  {
+    "id": "s-002",
+    "name": "Игорь Смирнов",
+    "group": "CS-101",
+    "status": "academic_leave"
+  },
+  {
+    "id": "s-003",
+    "name": "Сальников Сергей",
+    "group": "CS-101",
+    "status": "expelled"
+  },
+  {
+    "id": "s-004",
+    "name": "Павел Орлов",
+    "group": "MATH-201",
+    "status": "active"
+  }
+]
