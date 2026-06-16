@@ -545,9 +545,18 @@ func git(ctx context.Context, dir string, args ...string) (string, error) {
 	cmd.Dir = dir
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		return string(out), fmt.Errorf("git %s failed: %w\n%s", strings.Join(args, " "), err, strings.TrimSpace(string(out)))
+		command := redactSecret(strings.Join(args, " "), os.Getenv("GITHUB_TOKEN"))
+		output := redactSecret(strings.TrimSpace(string(out)), os.Getenv("GITHUB_TOKEN"))
+		return string(out), fmt.Errorf("git %s failed: %w\n%s", command, err, output)
 	}
 	return string(out), nil
+}
+
+func redactSecret(text, secret string) string {
+	if secret == "" {
+		return text
+	}
+	return strings.ReplaceAll(text, secret, "<redacted>")
 }
 
 func workspaceDir() (string, error) {
