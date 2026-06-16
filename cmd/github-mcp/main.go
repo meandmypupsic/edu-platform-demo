@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -436,9 +437,10 @@ func githubPushBranch(ctx context.Context, raw json.RawMessage) (string, error) 
 		return "", err
 	}
 	remoteURL := fmt.Sprintf("https://github.com/%s/%s.git", githubOwner(), args.Repo)
+	authHeader := githubGitAuthHeader(token)
 
 	pushArgs := []string{
-		"-c", "http.extraheader=AUTHORIZATION: bearer " + token,
+		"-c", "http.extraHeader=" + authHeader,
 		"push", "-u", remoteURL,
 		args.Branch + ":" + args.Branch,
 	}
@@ -545,11 +547,20 @@ func git(ctx context.Context, dir string, args ...string) (string, error) {
 	cmd.Dir = dir
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		command := redactSecret(strings.Join(args, " "), os.Getenv("GITHUB_TOKEN"))
-		output := redactSecret(strings.TrimSpace(string(out)), os.Getenv("GITHUB_TOKEN"))
+		command := redactGitSecrets(strings.Join(args, " "))
+		output := redactGitSecrets(strings.TrimSpace(string(out)))
 		return string(out), fmt.Errorf("git %s failed: %w\n%s", command, err, output)
 	}
 	return string(out), nil
+}
+
+func redactGitSecrets(text string) string {
+	token := os.Getenv("GITHUB_TOKEN")
+	text = redactSecret(text, token)
+	if token != "" {
+		text = redactSecret(text, githubGitAuthHeader(token))
+	}
+	return text
 }
 
 func redactSecret(text, secret string) string {
@@ -557,6 +568,11 @@ func redactSecret(text, secret string) string {
 		return text
 	}
 	return strings.ReplaceAll(text, secret, "<redacted>")
+}
+
+func githubGitAuthHeader(token string) string {
+	value := base64.StdEncoding.EncodeToString([]byte("x-access-token:" + token))
+	return "AUTHORIZATION: Basic " + value
 }
 
 func workspaceDir() (string, error) {
