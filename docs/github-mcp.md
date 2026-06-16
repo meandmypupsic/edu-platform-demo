@@ -28,8 +28,16 @@ Token не нужно писать в git remote. MCP-сервер читает 
 
 ## Как собрать
 
+На рабочем компьютере demo предполагается запускать из:
+
+```text
+/Users/s.salnikov/Documents/Developers/edu-platform-demo
+```
+
+После clone:
+
 ```bash
-cd /Users/sergeisalnikov/Documents/Codex/2026-05-24/edu-platform-demo
+cd /Users/s.salnikov/Documents/Developers/edu-platform-demo
 go build -o bin/github-mcp ./cmd/github-mcp
 ```
 
@@ -40,11 +48,11 @@ go build -o bin/github-mcp ./cmd/github-mcp
   "mcpServers": {
     "githubDemo": {
       "type": "stdio",
-      "command": "/Users/sergeisalnikov/Documents/Codex/2026-05-24/edu-platform-demo/bin/github-mcp",
+      "command": "/Users/s.salnikov/Documents/Developers/edu-platform-demo/bin/github-mcp",
       "env": {
         "GITHUB_OWNER": "meandmypupsic",
         "GITHUB_TOKEN": "PASTE_TOKEN_HERE",
-        "GITHUB_DEMO_WORKSPACE": "/Users/sergeisalnikov/Documents/Codex/2026-05-24/edu-platform-demo"
+        "GITHUB_DEMO_WORKSPACE": "/Users/s.salnikov/Documents/Developers/edu-platform-demo"
       },
       "autoApprove": [
         "github_create_repo",
